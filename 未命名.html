@@ -1,0 +1,813 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Four AI Tools to Achieve Exchange Arbitrage</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Font Awesome -->
+    <link href="https://cdn.jsdelivr.net/npm/font-awesome@4.7.0/css/font-awesome.min.css" rel="stylesheet">
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind 配置 -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#165DFF',
+                        secondary: '#F5F7FA',
+                        dark: '#1D2939',
+                        light: '#667085',
+                        accent: '#36BFFA'
+                    },
+                    fontFamily: {
+                        inter: ['Inter', 'sans-serif']
+                    },
+                    boxShadow: {
+                        'card': '0 4px 20px rgba(0, 0, 0, 0.08)',
+                        'card-hover': '0 8px 30px rgba(0, 0, 0, 0.12)'
+                    }
+                }
+            }
+        }
+    </script>
+    
+    <style type="text/tailwindcss">
+        @layer utilities {
+            .content-auto {
+                content-visibility: auto;
+            }
+            .text-balance {
+                text-wrap: balance;
+            }
+            .scroll-smooth {
+                scroll-behavior: smooth;
+            }
+        }
+    </style>
+</head>
+
+<body class="font-inter bg-white text-dark scroll-smooth">
+    <!-- 导航栏（固定+响应式） -->
+    <header class="fixed w-full top-0 z-50 bg-white/95 backdrop-blur-sm shadow-sm transition-all duration-300">
+        <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <div class="flex items-center">
+                    <span class="text-primary text-2xl font-bold">AI Arbitrage Hub</span>
+                </div>
+                
+                <!-- 桌面端导航 -->
+                <nav class="hidden md:flex space-x-8">
+                    <a href="#what-is-arbitrage" class="text-dark hover:text-primary transition-colors font-medium">What is Arbitrage</a>
+                    <a href="#core-benefits" class="text-dark hover:text-primary transition-colors font-medium">Core Benefits</a>
+                    <a href="#ai-tools" class="text-dark hover:text-primary transition-colors font-medium">AI Tools</a>
+                    <a href="#success-stories" class="text-dark hover:text-primary transition-colors font-medium">Success Stories</a>
+                    <a href="#faq" class="text-dark hover:text-primary transition-colors font-medium">FAQ</a>
+                </nav>
+                
+                <!-- CTA按钮 + 移动端菜单 -->
+                <div class="flex items-center gap-4">
+                    <a href="#get-started" class="hidden md:block px-6 py-2 bg-primary text-white rounded-lg hover:bg-primary/90 transition-colors font-medium">
+                        Start Free Trial
+                    </a>
+                    <button class="md:hidden text-dark hover:text-primary transition-colors">
+                        <i class="fa fa-bars text-xl"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- 头部Banner（核心视觉区） -->
+    <section class="pt-28 pb-20 md:pt-40 md:pb-32 bg-secondary">
+        <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row items-center gap-12">
+                <div class="md:w-1/2 space-y-8">
+                    <h1 class="text-[clamp(2rem,5vw,3.5rem)] font-bold leading-tight text-balance">
+                        Achieve Exchange Arbitrage<br>
+                        <span class="text-primary">With Only 4 AI Tools</span>
+                    </h1>
+                    <p class="text-lg text-light max-w-lg text-balance">
+                        No professional trading experience required. Leverage AI to automate arbitrage strategies, capture cross-exchange price gaps, and generate stable passive income with minimal risk—24/7, even while you sleep.
+                    </p>
+                    
+                    <!-- 核心优势标签 -->
+                    <div class="flex flex-wrap gap-4">
+                        <div class="flex items-center bg-white px-4 py-2 rounded-lg shadow-card">
+                            <i class="fa fa-shield text-primary mr-2"></i>
+                            <span class="font-medium">Low Risk</span>
+                        </div>
+                        <div class="flex items-center bg-white px-4 py-2 rounded-lg shadow-card">
+                            <i class="fa fa-bolt text-primary mr-2"></i>
+                            <span class="font-medium">0.1s Execution</span>
+                        </div>
+                        <div class="flex items-center bg-white px-4 py-2 rounded-lg shadow-card">
+                            <i class="fa fa-infinity text-primary mr-2"></i>
+                            <span class="font-medium">24/7 Automation</span>
+                        </div>
+                        <div class="flex items-center bg-white px-4 py-2 rounded-lg shadow-card">
+                            <i class="fa fa-line-chart text-primary mr-2"></i>
+                            <span class="font-medium">8-15% Monthly ROI</span>
+                        </div>
+                    </div>
+                    
+                    <!-- CTA按钮组 -->
+                    <div class="flex flex-col sm:flex-row gap-4">
+                        <a href="#get-started" class="px-8 py-3 bg-primary text-white rounded-lg hover:bg-primary/90 transition-colors font-medium text-center">
+                            Try Free for 7 Days
+                        </a>
+                        <a href="#ai-tools" class="px-8 py-3 border border-primary text-primary rounded-lg hover:bg-primary/5 transition-colors font-medium text-center">
+                            Explore AI Tools
+                        </a>
+                    </div>
+                </div>
+                
+                <!-- Banner配图 -->
+                <div class="md:w-1/2">
+                    <img src="https://picsum.photos/id/180/800/600" alt="AI Arbitrage Trading Dashboard" 
+                         class="rounded-xl shadow-xl w-full h-auto object-cover max-w-full mx-auto hover:scale-[1.02] transition-transform duration-300">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 什么是交易所套利（科普模块） -->
+    <section id="what-is-arbitrage" class="py-20 bg-white">
+        <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16 max-w-3xl mx-auto">
+                <h2 class="text-[clamp(1.8rem,3vw,2.5rem)] font-bold mb-6">What is Exchange Arbitrage?</h2>
+                <p class="text-light text-lg text-balance">
+                    Exchange arbitrage is a low-risk trading strategy that exploits price differences of the same cryptocurrency (e.g., Bitcoin, Ethereum) across global exchanges. By buying low on one platform and selling high on another, you earn profits independent of market trends—no need to predict price ups and downs.
+                </p>
+            </div>
+            
+            <!-- 套利原理卡片 -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <div class="bg-secondary rounded-xl p-8 hover:shadow-card-hover transition-shadow duration-300">
+                    <div class="w-14 h-14 bg-primary/10 rounded-lg flex items-center justify-center mb-6">
+                        <i class="fa fa-balance-scale text-primary text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-3">Risk-Free by Design</h3>
+                    <p class="text-light">
+                        Profits come from price discrepancies, not market volatility. Even in bear markets, price gaps exist between exchanges—arbitrage captures these opportunities consistently.
+                    </p>
+                </div>
+                
+                <div class="bg-secondary rounded-xl p-8 hover:shadow-card-hover transition-shadow duration-300">
+                    <div class="w-14 h-14 bg-primary/10 rounded-lg flex items-center justify-center mb-6">
+                        <i class="fa fa-globe text-primary text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-3">Global Market Access</h3>
+                    <p class="text-light">
+                        Price differences exist across 50+ major exchanges (Binance, Coinbase, Kraken, Huobi, etc.). Our AI tools monitor all platforms in real time to find the most profitable gaps.
+                    </p>
+                </div>
+                
+                <div class="bg-secondary rounded-xl p-8 hover:shadow-card-hover transition-shadow duration-300">
+                    <div class="w-14 h-14 bg-primary/10 rounded-lg flex items-center justify-center mb-6">
+                        <i class="fa fa-clock-o text-primary text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-3">Time-Sensitive Opportunities</h3>
+                    <p class="text-light">
+                        Price gaps last only seconds—human traders can’t react fast enough. AI executes trades in milliseconds to lock in profits before gaps disappear.
+                    </p>
+                </div>
+            </div>
+            
+            <!-- AI vs 手动套利对比 -->
+            <div class="mt-16 bg-primary/5 rounded-xl p-8 border border-primary/10">
+                <h3 class="text-2xl font-semibold mb-6 text-primary">Why AI is Non-Negotiable for Arbitrage</h3>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-8">
+                    <div>
+                        <h4 class="font-semibold text-lg mb-4 flex items-center">
+                            <i class="fa fa-robot text-primary mr-2"></i> AI-Powered Arbitrage
+                        </h4>
+                        <ul class="space-y-3 text-light">
+                            <li class="flex items-start">
+                                <i class="fa fa-check text-primary mt-1 mr-3"></i>
+                                <span>24/7 monitoring (no sleep, no breaks)</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fa fa-check text-primary mt-1 mr-3"></i>
+                                <span>0.1s trade execution (faster than human reaction)</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fa fa-check text-primary mt-1 mr-3"></i>
+                                <span>Automated risk control (stop-loss, profit-taking)</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fa fa-check text-primary mt-1 mr-3"></i>
+                                <span>Data-driven strategy optimization</span>
+                            </li>
+                        </ul>
+                    </div>
+                    <div>
+                        <h4 class="font-semibold text-lg mb-4 flex items-center">
+                            <i class="fa fa-user text-light mr-2"></i> Manual Arbitrage
+                        </h4>
+                        <ul class="space-y-3 text-light">
+                            <li class="flex items-start">
+                                <i class="fa fa-times text-red-500 mt-1 mr-3"></i>
+                                <span>Limited monitoring hours (human fatigue)</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fa fa-times text-red-500 mt-1 mr-3"></i>
+                                <span>Slow execution (misses 90% of opportunities)</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fa fa-times text-red-500 mt-1 mr-3"></i>
+                                <span>Emotional decision-making (higher risk)</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fa fa-times text-red-500 mt-1 mr-3"></i>
+                                <span>No real-time data analysis</span>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 核心卖点模块 -->
+    <section id="core-benefits" class="py-20 bg-secondary">
+        <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16 max-w-3xl mx-auto">
+                <h2 class="text-[clamp(1.8rem,3vw,2.5rem)] font-bold mb-6">Why Choose Our AI Arbitrage Suite?</h2>
+                <p class="text-light text-lg text-balance">
+                    Our 4 AI tools work seamlessly to cover the entire arbitrage lifecycle—from market monitoring to execution, risk control, and profit analysis. Here’s what makes us stand out:
+                </p>
+            </div>
+            
+            <!-- 卖点卡片 -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
+                <div class="bg-white rounded-xl p-8 shadow-card hover:shadow-card-hover transition-all duration-300 transform hover:-translate-y-1">
+                    <div class="w-12 h-12 bg-primary/10 rounded-full flex items-center justify-center mb-5">
+                        <i class="fa fa-tachometer text-primary text-xl"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-3">Ultra-High Efficiency</h3>
+                    <p class="text-light">
+                        Monitors 1,000+ cryptocurrencies across 50+ exchanges with 0.1s data refresh—captures opportunities human traders can’t see.
+                    </p>
+                </div>
+                
+                <div class="bg-white rounded-xl p-8 shadow-card hover:shadow-card-hover transition-all duration-300 transform hover:-translate-y-1">
+                    <div class="w-12 h-12 bg-primary/10 rounded-full flex items-center justify-center mb-5">
+                        <i class="fa fa-shield text-primary text-xl"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-3">Enterprise-Grade Security</h3>
+                    <p class="text-light">
+                        API-only access (no private key exposure), dynamic risk assessment, and automatic stop-loss to protect your funds 24/7.
+                    </p>
+                </div>
+                
+                <div class="bg-white rounded-xl p-8 shadow-card hover:shadow-card-hover transition-all duration-300 transform hover:-translate-y-1">
+                    <div class="w-12 h-12 bg-primary/10 rounded-full flex items-center justify-center mb-5">
+                        <i class="fa fa-user-o text-primary text-xl"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-3">Beginner-Friendly</h3>
+                    <p class="text-light">
+                        No coding or trading experience needed—intuitive dashboard, 10-minute setup, and 24/7 human support for new users.
+                    </p>
+                </div>
+                
+                <div class="bg-white rounded-xl p-8 shadow-card hover:shadow-card-hover transition-all duration-300 transform hover:-translate-y-1">
+                    <div class="w-12 h-12 bg-primary/10 rounded-full flex items-center justify-center mb-5">
+                        <i class="fa fa-infinity text-primary text-xl"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-3">100% Automation</h3>
+                    <p class="text-light">
+                        Set your parameters once—AI executes trades, monitors risks, and generates reports automatically. True passive income.
+                    </p>
+                </div>
+                
+                <div class="bg-white rounded-xl p-8 shadow-card hover:shadow-card-hover transition-all duration-300 transform hover:-translate-y-1">
+                    <div class="w-12 h-12 bg-primary/10 rounded-full flex items-center justify-center mb-5">
+                        <i class="fa fa-line-chart text-primary text-xl"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-3">Stable Returns</h3>
+                    <p class="text-light">
+                        Historical data shows 8-15% monthly ROI for average users—consistent profits regardless of market direction.
+                    </p>
+                </div>
+                
+                <div class="bg-white rounded-xl p-8 shadow-card hover:shadow-card-hover transition-all duration-300 transform hover:-translate-y-1">
+                    <div class="w-12 h-12 bg-primary/10 rounded-full flex items-center justify-center mb-5">
+                        <i class="fa fa-life-ring text-primary text-xl"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-3">24/7 Support</h3>
+                    <p class="text-light">
+                        Our team of arbitrage experts is available round-the-clock to resolve issues, optimize strategies, and answer your questions.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 4款AI工具详细介绍 -->
+    <section id="ai-tools" class="py-20 bg-white">
+        <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16 max-w-3xl mx-auto">
+                <h2 class="text-[clamp(1.8rem,3vw,2.5rem)] font-bold mb-6">The 4 AI Tools You Need</h2>
+                <p class="text-light text-lg text-balance">
+                    Our suite of 4 AI tools covers every step of the arbitrage process—no additional software required. Each tool is designed to solve a specific pain point and work seamlessly with the others.
+                </p>
+            </div>
+            
+            <!-- 工具1：ArbitrageAI Monitor -->
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center mb-24">
+                <div class="space-y-6">
+                    <span class="inline-block px-4 py-1 bg-primary/10 text-primary rounded-full text-sm font-medium">Tool 1 of 4</span>
+                    <h3 class="text-2xl font-semibold">ArbitrageAI Monitor</h3>
+                    <p class="text-light text-lg">
+                        The core of your arbitrage strategy—real-time market monitoring that never sleeps. Connects to 50+ global exchanges and tracks 1,000+ cryptocurrencies to identify profitable price gaps.
+                    </p>
+                    <ul class="space-y-3">
+                        <li class="flex items-start">
+                            <i class="fa fa-check-circle text-primary mt-1 mr-3"></i>
+                            <span>0.1s data refresh rate (industry-leading)</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fa fa-check-circle text-primary mt-1 mr-3"></i>
+                            <span>Customizable price gap alerts (email/SMS/push)</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fa fa-check-circle text-primary mt-1 mr-3"></i>
+                            <span>Historical gap analysis (optimize your strategy)</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fa fa-check-circle text-primary mt-1 mr-3"></i>
+                            <span>Multi-device sync (phone/tablet/desktop)</span>
+                        </li>
+                    </ul>
+                    <a href="#get-started" class="inline-block px-6 py-2 bg-primary text-white rounded-lg hover:bg-primary/90 transition-colors font-medium">
+                        Try Monitor Free
+                    </a>
+                </div>
+                <div>
+                    <img src="https://picsum.photos/id/1070/800/400" alt="ArbitrageAI Monitor Dashboard" 
+                         class="rounded-xl shadow-card w-full h-auto hover:scale-[1.02] transition-transform duration-300">
+                </div>
+            </div>
+            
+            <!-- 工具2：AutoTrade AI Executor -->
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center mb-24">
+                <div class="lg:order-2 space-y-6">
+                    <span class="inline-block px-4 py-1 bg-primary/10 text-primary rounded-full text-sm font-medium">Tool 2 of 4</span>
+                    <h3 class="text-2xl font-semibold">AutoTrade AI Executor</h3>
+                    <p class="text-light text-lg">
+                        The execution engine—automatically places buy/sell orders across exchanges when profitable gaps are detected. Eliminates human delay and emotional decision-making.
+                    </p>
+                    <ul class="space-y-3">
+                        <li class="flex items-start">
+                            <i class="fa fa-check-circle text-primary mt-1 mr-3"></i>
+                            <span>Millisecond-level order execution</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fa fa-check-circle text-primary mt-1 mr-3"></i>
+                            <span>Seamless exchange API integration (Binance/Coinbase/Kraken)</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fa fa-check-circle text-primary mt-1 mr-3"></i>
+                            <span>Customizable order rules (min profit, max size)</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fa fa-check-circle text-primary mt-1 mr-3"></i>
+                            <span>Real-time order status tracking</span>
+                        </li>
+                    </ul>
+                    <a href="#get-started" class="inline-block px-6 py-2 bg-primary text-white rounded-lg hover:bg-primary/90 transition-colors font-medium">
+                        Try Executor Free
+                    </a>
+                </div>
+                <div class="lg:order-1">
+                    <img src="https://picsum.photos/id/237/800/400" alt="AutoTrade AI Executor Interface" 
+                         class="rounded-xl shadow-card w-full h-auto hover:scale-[1.02] transition-transform duration-300">
+                </div>
+            </div>
+            
+            <!-- 工具3：RiskGuard AI Controller -->
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center mb-24">
+                <div class="space-y-6">
+                    <span class="inline-block px-4 py-1 bg-primary/10 text-primary rounded-full text-sm font-medium">Tool 3 of 4</span>
+                    <h3 class="text-2xl font-semibold">RiskGuard AI Controller</h3>
+                    <p class="text-light text-lg">
+                        Your safety net—monitors market risks in real time and enforces strict risk management rules to protect your capital.
+                    </p>
+                    <ul class="space-y-3">
+                        <li class="flex items-start">
+                            <i class="fa fa-check-circle text-primary mt-1 mr-3"></i>
+                            <span>Dynamic risk assessment (adapts to market volatility)</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fa fa-check-circle text-primary mt-1 mr-3"></i>
+                            <span>Automatic stop-loss (prevents unexpected losses)</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fa fa-check-circle text-primary mt-1 mr-3"></i>
+                            <span>Fund isolation (limits exposure per trade)</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fa fa-check-circle text-primary mt-1 mr-3"></i>
+                            <span>Daily/weekly risk reports (optimize your limits)</span>
+                        </li>
+                    </ul>
+                    <a href="#get-started" class="inline-block px-6 py-2 bg-primary text-white rounded-lg hover:bg-primary/90 transition-colors font-medium">
+                        Try RiskGuard Free
+                    </a>
+                </div>
+                <div>
+                    <img src="https://picsum.photos/id/1047/800/400" alt="RiskGuard AI Controller Dashboard" 
+                         class="rounded-xl shadow-card w-full h-auto hover:scale-[1.02] transition-transform duration-300">
+                </div>
+            </div>
+            
+            <!-- 工具4：ProfitAnalytics AI Reporter -->
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
+                <div class="lg:order-2 space-y-6">
+                    <span class="inline-block px-4 py-1 bg-primary/10 text-primary rounded-full text-sm font-medium">Tool 4 of 4</span>
+                    <h3 class="text-2xl font-semibold">ProfitAnalytics AI Reporter</h3>
+                    <p class="text-light text-lg">
+                        Your analytics hub—automatically tracks all trades, calculates profits, and generates detailed reports to optimize your strategy.
+                    </p>
+                    <ul class="space-y-3">
+                        <li class="flex items-start">
+                            <i class="fa fa-check-circle text-primary mt-1 mr-3"></i>
+                            <span>Real-time profit/loss calculation</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fa fa-check-circle text-primary mt-1 mr-3"></i>
+                            <span>Visual data charts (ROI, trade volume, gap frequency)</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fa fa-check-circle text-primary mt-1 mr-3"></i>
+                            <span>Strategy comparison (find your most profitable approach)</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fa fa-check-circle text-primary mt-1 mr-3"></i>
+                            <span>Exportable reports (PDF/Excel for tax/record-keeping)</span>
+                        </li>
+                    </ul>
+                    <a href="#get-started" class="inline-block px-6 py-2 bg-primary text-white rounded-lg hover:bg-primary/90 transition-colors font-medium">
+                        Try Analytics Free
+                    </a>
+                </div>
+                <div class="lg:order-1">
+                    <img src="https://picsum.photos/id/1060/800/400" alt="ProfitAnalytics AI Reporter Charts" 
+                         class="rounded-xl shadow-card w-full h-auto hover:scale-[1.02] transition-transform duration-300">
+                </div>
+            </div>
+            
+            <!-- 工具对比表格 -->
+            <div class="mt-24 overflow-x-auto">
+                <table class="w-full border-collapse bg-white rounded-xl shadow-card">
+                    <thead>
+                        <tr class="bg-primary text-white">
+                            <th class="px-6 py-4 text-left">AI Tool</th>
+                            <th class="px-6 py-4 text-left">Core Function</th>
+                            <th class="px-6 py-4 text-left">Key Feature</th>
+                            <th class="px-6 py-4 text-left">Free Trial</th>
+                            <th class="px-6 py-4 text-left">Monthly Price</th>
+                        </tr>
+                    </thead>
+                    <tbody class="divide-y divide-light/20">
+                        <tr class="hover:bg-secondary/50 transition-colors">
+                            <td class="px-6 py-4 font-medium">ArbitrageAI Monitor</td>
+                            <td class="px-6 py-4">Market Monitoring</td>
+                            <td class="px-6 py-4">0.1s price refresh</td>
+                            <td class="px-6 py-4">7 Days</td>
+                            <td class="px-6 py-4">$99</td>
+                        </tr>
+                        <tr class="hover:bg-secondary/50 transition-colors">
+                            <td class="px-6 py-4 font-medium">AutoTrade AI Executor</td>
+                            <td class="px-6 py-4">Order Execution</td>
+                            <td class="px-6 py-4">Millisecond trades</td>
+                            <td class="px-6 py-4">7 Days</td>
+                            <td class="px-6 py-4">$99</td>
+                        </tr>
+                        <tr class="hover:bg-secondary/50 transition-colors">
+                            <td class="px-6 py-4 font-medium">RiskGuard AI Controller</td>
+                            <td class="px-6 py-4">Risk Control</td>
+                            <td class="px-6 py-4">Auto stop-loss</td>
+                            <td class="px-6 py-4">7 Days</td>
+                            <td class="px-6 py-4">$99</td>
+                        </tr>
+                        <tr class="hover:bg-secondary/50 transition-colors">
+                            <td class="px-6 py-4 font-medium">ProfitAnalytics AI Reporter</td>
+                            <td class="px-6 py-4">Data Analysis</td>
+                            <td class="px-6 py-4">Visual ROI reports</td>
+                            <td class="px-6 py-4">7 Days</td>
+                            <td class="px-6 py-4">$99</td>
+                        </tr>
+                        <tr class="bg-primary/5 hover:bg-primary/10 transition-colors">
+                            <td class="px-6 py-4 font-bold">Complete Suite</td>
+                            <td class="px-6 py-4 font-medium">Full Arbitrage Workflow</td>
+                            <td class="px-6 py-4">All features included</td>
+                            <td class="px-6 py-4">7 Days</td>
+                            <td class="px-6 py-4 font-bold">$299 <span class="text-sm font-normal text-light line-through">$396</span></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </section>
+
+    <!-- 成功案例模块 -->
+    <section id="success-stories" class="py-20 bg-secondary">
+        <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16 max-w-3xl mx-auto">
+                <h2 class="text-[clamp(1.8rem,3vw,2.5rem)] font-bold mb-6">Real Users, Real Results</h2>
+                <p class="text-light text-lg text-balance">
+                    Our AI arbitrage suite has helped thousands of users—from complete beginners to experienced traders—generate stable passive income. Here’s what they have to say:
+                </p>
+            </div>
+            
+            <!-- 主案例 -->
+            <div class="bg-white rounded-xl shadow-card p-8 md:p-12 mb-16">
+                <div class="flex flex-col md:flex-row items-center gap-8">
+                    <div class="md:w-1/4 text-center">
+                        <img src="https://picsum.photos/id/64/300/300" alt="David Wilson - Arbitrage User" 
+                             class="w-40 h-40 rounded-full object-cover mx-auto border-4 border-primary/10">
+                        <h3 class="text-xl font-semibold mt-4">David Wilson</h3>
+                        <p class="text-light">Part-time Trader | 6 Months of Use</p>
+                    </div>
+                    <div class="md:w-3/4 space-y-6">
+                        <p class="text-light text-lg italic">
+                            "I tried manual arbitrage for months but missed 99% of opportunities because I couldn’t monitor the market 24/7. After switching to the AI suite, I set it up in 10 minutes and forgot about it. Now I check my profit report once a day—over 6 months, I’ve averaged 12% monthly ROI, which is more than my part-time job. This is truly passive income."
+                        </p>
+                        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                            <div class="bg-secondary rounded-lg p-4 text-center">
+                                <p class="text-primary text-2xl font-bold">$12,800</p>
+                                <p class="text-light text-sm">Total Profits</p>
+                            </div>
+                            <div class="bg-secondary rounded-lg p-4 text-center">
+                                <p class="text-primary text-2xl font-bold">12%</p>
+                                <p class="text-light text-sm">Monthly ROI</p>
+                            </div>
+                            <div class="bg-secondary rounded-lg p-4 text-center">
+                                <p class="text-primary text-2xl font-bold">180+</p>
+                                <p class="text-light text-sm">Successful Trades</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- 次要案例卡片 -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <div class="bg-white rounded-xl shadow-card p-6 hover:shadow-card-hover transition-shadow duration-300">
+                    <div class="flex items-center mb-4">
+                        <img src="https://picsum.photos/id/26/100/100" alt="Sarah Johnson" class="w-12 h-12 rounded-full object-cover mr-4">
+                        <div>
+                            <h4 class="font-semibold">Sarah Johnson</h4>
+                            <p class="text-light text-sm">Complete Beginner</p>
+                        </div>
+                    </div>
+                    <p class="text-light mb-4">
+                        "I knew nothing about crypto or arbitrage. The setup guide was so easy—I was up and running in 15 minutes. My first month earned 8% ROI, and it’s only gone up since. This is the easiest passive income I’ve ever had."
+                    </p>
+                    <p class="text-primary font-medium">Monthly ROI: 8-10%</p>
+                </div>
+                
+                <div class="bg-white rounded-xl shadow-card p-6 hover:shadow-card-hover transition-shadow duration-300">
+                    <div class="flex items-center mb-4">
+                        <img src="https://picsum.photos/id/91/100/100" alt="Michael Lee" class="w-12 h-12 rounded-full object-cover mr-4">
+                        <div>
+                            <h4 class="font-semibold">Michael Lee</h4>
+                            <p class="text-light text-sm">Full-time Trader</p>
+                        </div>
+                    </div>
+                    <p class="text-light mb-4">
+                        "I’ve used 3 different arbitrage tools before—this one is by far the best. The AI execution speed is unmatched, and the risk control has saved me from multiple bad trades. My profits are up 50% since switching."
+                    </p>
+                    <p class="text-primary font-medium">Monthly ROI: 13-15%</p>
+                </div>
+                
+                <div class="bg-white rounded-xl shadow-card p-6 hover:shadow-card-hover transition-shadow duration-300">
+                    <div class="flex items-center mb-4">
+                        <img src="https://picsum.photos/id/54/100/100" alt="Emma Davis" class="w-12 h-12 rounded-full object-cover mr-4">
+                        <div>
+                            <h4 class="font-semibold">Emma Davis</h4>
+                            <p class="text-light text-sm">Long-term Investor</p>
+                        </div>
+                    </div>
+                    <p class="text-light mb-4">
+                        "I invest in crypto but hate active trading. This AI suite lets me earn consistent profits without watching the market. I set it to use 20% of my portfolio, and it’s now my highest-yielding investment."
+                    </p>
+                    <p class="text-primary font-medium">Monthly ROI: 9-11%</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ模块 -->
+    <section id="faq" class="py-20 bg-white">
+        <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16 max-w-3xl mx-auto">
+                <h2 class="text-[clamp(1.8rem,3vw,2.5rem)] font-bold mb-6">Frequently Asked Questions</h2>
+                <p class="text-light text-lg text-balance">
+                    We’ve answered the most common questions from our users. If you have any other questions, our support team is available 24/7.
+                </p>
+            </div>
+            
+            <div class="max-w-3xl mx-auto space-y-6">
+                <div class="bg-secondary rounded-xl p-6 hover:shadow-card transition-shadow duration-300">
+                    <h3 class="text-xl font-semibold mb-2">Do I need trading experience to use these tools?</h3>
+                    <p class="text-light">
+                        No—our tools are designed for complete beginners. We provide step-by-step setup guides, video tutorials, and 24/7 support to help you get started. Most users are up and running in 10-15 minutes, regardless of experience.
+                    </p>
+                </div>
+                
+                <div class="bg-secondary rounded-xl p-6 hover:shadow-card transition-shadow duration-300">
+                    <h3 class="text-xl font-semibold mb-2">Is my crypto safe with these tools?</h3>
+                    <p class="text-light">
+                        Yes—your funds are 100% secure. Our tools only connect to exchanges via API with limited permissions (trading only, no withdrawal access). We never ask for or store your private keys, and RiskGuard AI Controller adds an extra layer of protection with automatic stop-loss rules.
+                    </p>
+                </div>
+                
+                <div class="bg-secondary rounded-xl p-6 hover:shadow-card transition-shadow duration-300">
+                    <h3 class="text-xl font-semibold mb-2">How much capital do I need to start?</h3>
+                    <p class="text-light">
+                        You can start with as little as $500. However, we recommend a minimum of $2,000 to see meaningful profits (typically $160-$300 monthly). There’s no upper limit—many of our users trade with six-figure portfolios and earn significant passive income.
+                    </p>
+                </div>
+                
+                <div class="bg-secondary rounded-xl p-6 hover:shadow-card transition-shadow duration-300">
+                    <h3 class="text-xl font-semibold mb-2">Which exchanges are supported?</h3>
+                    <p class="text-light">
+                        We support 50+ major global exchanges, including Binance, Coinbase, Kraken, Huobi, OKX, KuCoin, Gemini, and more. We add new exchanges monthly to provide more arbitrage opportunities for our users.
+                    </p>
+                </div>
+                
+                <div class="bg-secondary rounded-xl p-6 hover:shadow-card transition-shadow duration-300">
+                    <h3 class="text-xl font-semibold mb-2">What if the market has no price gaps?</h3>
+                    <p class="text-light">
+                        Price gaps exist 24/7 across global exchanges—crypto markets are decentralized and never close, so there’s always an opportunity. Our AI tools monitor all markets simultaneously and will only execute trades when profitable gaps are detected (you set the minimum profit threshold).
+                    </p>
+                </div>
+                
+                <div class="bg-secondary rounded-xl p-6 hover:shadow-card transition-shadow duration-300">
+                    <h3 class="text-xl font-semibold mb-2">Can I cancel my subscription anytime?</h3>
+                    <p class="text-light">
+                        Yes—you can cancel your subscription at any time with no penalties. We offer monthly and annual plans (annual plans save 20%). If you’re not satisfied within the first 30 days, we offer a full refund—no questions asked.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA模块 -->
+    <section id="get-started" class="py-20 bg-primary text-white">
+        <div class="container mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <h2 class="text-[clamp(1.8rem,3vw,2.5rem)] font-bold mb-6">Start Your Arbitrage Journey Today</h2>
+            <p class="text-white/80 text-lg mb-8 max-w-2xl mx-auto">
+                No risk, no experience required. Try all 4 AI tools for free for 7 days—no credit card needed. Start earning stable passive income with minimal effort.
+            </p>
+            
+            <div class="flex flex-col sm:flex-row gap-4 justify-center mb-12">
+                <a href="#" class="px-8 py-3 bg-white text-primary rounded-lg hover:bg-white/90 transition-colors font-medium text-center">
+                    Start 7-Day Free Trial
+                </a>
+                <a href="#" class="px-8 py-3 border border-white text-white rounded-lg hover:bg-white/10 transition-colors font-medium text-center">
+                    Schedule a Demo
+                </a>
+            </div>
+            
+            <!-- 信任徽章 -->
+            <div class="flex flex-wrap justify-center gap-8">
+                <div class="flex items-center">
+                    <i class="fa fa-check-circle text-white text-2xl mr-2"></i>
+                    <span>No Credit Card Required</span>
+                </div>
+                <div class="flex items-center">
+                    <i class="fa fa-check-circle text-white text-2xl mr-2"></i>
+                    <span>30-Day Money-Back Guarantee</span>
+                </div>
+                <div class="flex items-center">
+                    <i class="fa fa-check-circle text-white text-2xl mr-2"></i>
+                    <span>24/7 Expert Support</span>
+                </div>
+                <div class="flex items-center">
+                    <i class="fa fa-check-circle text-white text-2xl mr-2"></i>
+                    <span>100% Secure & Private</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 底部信息 -->
+    <footer class="bg-dark text-white py-12">
+        <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8 mb-8">
+                <!-- 品牌信息 -->
+                <div>
+                    <h4 class="text-xl font-bold mb-4">AI Arbitrage Hub</h4>
+                    <p class="text-white/60 mb-4">
+                        Empowering traders with AI-driven arbitrage tools to generate stable, low-risk passive income from global crypto markets.
+                    </p>
+                    <div class="flex space-x-4">
+                        <a href="#" class="text-white/60 hover:text-white transition-colors">
+                            <i class="fa fa-facebook text-xl"></i>
+                        </a>
+                        <a href="#" class="text-white/60 hover:text-white transition-colors">
+                            <i class="fa fa-twitter text-xl"></i>
+                        </a>
+                        <a href="#" class="text-white/60 hover:text-white transition-colors">
+                            <i class="fa fa-telegram text-xl"></i>
+                        </a>
+                        <a href="#" class="text-white/60 hover:text-white transition-colors">
+                            <i class="fa fa-linkedin text-xl"></i>
+                        </a>
+                    </div>
+                </div>
+                
+                <!-- 产品链接 -->
+                <div>
+                    <h5 class="font-semibold mb-4">Products</h5>
+                    <ul class="space-y-2">
+                        <li><a href="#ai-tools" class="text-white/60 hover:text-white transition-colors">ArbitrageAI Monitor</a></li>
+                        <li><a href="#ai-tools" class="text-white/60 hover:text-white transition-colors">AutoTrade AI Executor</a></li>
+                        <li><a href="#ai-tools" class="text-white/60 hover:text-white transition-colors">RiskGuard AI Controller</a></li>
+                        <li><a href="#ai-tools" class="text-white/60 hover:text-white transition-colors">ProfitAnalytics AI Reporter</a></li>
+                        <li><a href="#get-started" class="text-white/60 hover:text-white transition-colors">Pricing</a></li>
+                    </ul>
+                </div>
+                
+                <!-- 支持链接 -->
+                <div>
+                    <h5 class="font-semibold mb-4">Support</h5>
+                    <ul class="space-y-2">
+                        <li><a href="#" class="text-white/60 hover:text-white transition-colors">Help Center</a></li>
+                        <li><a href="#" class="text-white/60 hover:text-white transition-colors">Setup Guide</a></li>
+                        <li><a href="#faq" class="text-white/60 hover:text-white transition-colors">FAQ</a></li>
+                        <li><a href="#" class="text-white/60 hover:text-white transition-colors">Contact Support</a></li>
+                        <li><a href="#" class="text-white/60 hover:text-white transition-colors">Video Tutorials</a></li>
+                    </ul>
+                </div>
+                
+                <!-- 联系信息 -->
+                <div>
+                    <h5 class="font-semibold mb-4">Contact Us</h5>
+                    <ul class="space-y-2">
+                        <li class="flex items-start">
+                            <i class="fa fa-envelope text-white/60 mt-1 mr-3"></i>
+                            <span class="text-white/60">support@aiarbitragehub.com</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fa fa-phone text-white/60 mt-1 mr-3"></i>
+                            <span class="text-white/60">+1 (888) 123-4567</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fa fa-map-marker text-white/60 mt-1 mr-3"></i>
+                            <span class="text-white/60">123 Tech Street, New York, NY 10001, USA</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+            
+            <!-- 版权信息 -->
+            <div class="border-t border-white/10 pt-8 flex flex-col md:flex-row justify-between items-center">
+                <p class="text-white/60 text-sm mb-4 md:mb-0">© 2025 AI Arbitrage Hub. All Rights Reserved.</p>
+                <div class="flex space-x-6">
+                    <a href="#" class="text-white/60 hover:text-white transition-colors text-sm">Privacy Policy</a>
+                    <a href="#" class="text-white/60 hover:text-white transition-colors text-sm">Terms of Service</a>
+                    <a href="#" class="text-white/60 hover:text-white transition-colors text-sm">Cookie Policy</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- 简单的交互脚本 -->
+    <script>
+        // 导航栏滚动效果
+        window.addEventListener('scroll', function() {
+            const header = document.querySelector('header');
+            if (window.scrollY > 50) {
+                header.classList.add('shadow-md');
+                header.classList.remove('shadow-sm');
+            } else {
+                header.classList.remove('shadow-md');
+                header.classList.add('shadow-sm');
+            }
+        });
+
+        // 平滑滚动
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+    </script>
+</body>
+</html>
